@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hunter — GitHub Profile Finder</title>
+    <meta name="description"
+        content="Search and explore GitHub user profiles with a beautiful, modern interface. Find avatars, bios, repos, and more.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Animated background orbs -->
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+
+    <!-- Battle Mode Video Background -->
+    <div class="battle-bg-video" id="battle-bg-video">
+        <video autoplay muted loop playsinline class="battle-video">
+            <source src="battle-bg.mp4" type="video/mp4">
+        </video>
+        <div class="battle-bg-overlay"></div>
+    </div>
+
+    <main class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="logo-icon-link" title="GitHub">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.009-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.831.092-.646.35-1.086.636-1.336-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836a9.59 9.59 0 012.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"
+                            fill="currentColor" />
+                    </svg>
+                </a>
+                <h1>The API Hunter</h1>
+            </div>
+            <p class="tagline">Explore GitHub profiles instantly</p>
+        </header>
+
+        <!-- Mode Toggle -->
+        <div class="mode-toggle" id="mode-toggle">
+            <button class="mode-tab active" id="tab-hunter" data-mode="hunter">
+                <svg class="mode-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                Hunter
+            </button>
+            <button class="mode-tab" id="tab-battle" data-mode="battle">
+                <svg class="mode-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+                Battle
+            </button>
+        </div>
+
+        <!-- Search Section -->
+        <section class="search-section" id="search-section">
+            <div class="search-wrapper">
+                <div class="search-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </div>
+                <input type="text" id="search-input" class="search-input" placeholder="Enter a GitHub username…"
+                    autocomplete="off" spellcheck="false">
+                <button id="search-btn" class="search-btn">
+                    <span>Hunt</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Battle Section -->
+        <section class="battle-section hidden" id="battle-section">
+            <div class="battle-input-row">
+                <div class="battle-input-group">
+                    <div class="battle-player-label">Player 1</div>
+                    <input type="text" id="battle-input-1" class="battle-input" placeholder="GitHub username…"
+                        autocomplete="off" spellcheck="false">
+                </div>
+                <div class="battle-vs-divider"><span class="vs-v">V</span><span class="vs-s">S</span></div>
+                <div class="battle-input-group">
+                    <div class="battle-player-label">Player 2</div>
+                    <input type="text" id="battle-input-2" class="battle-input" placeholder="GitHub username…"
+                        autocomplete="off" spellcheck="false">
+                </div>
+            </div>
+            <button id="battle-btn" class="battle-start-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+                <span>Start Battle</span>
+            </button>
+        </section>
+
+        <!-- Loading State -->
+        <section class="loading-section hidden" id="loading-section">
+            <div class="spinner"></div>
+            <p class="loading-text">Hunting profile<span class="dot-animation">...</span></p>
+        </section>
+
+        <!-- Error State -->
+        <section class="error-section hidden" id="error-section">
+            <div class="error-card">
+                <div class="error-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M8 15s1.5-2 4-2 4 2 4 2"></path>
+                        <line x1="9" y1="9" x2="9.01" y2="9"></line>
+                        <line x1="15" y1="9" x2="15.01" y2="9"></line>
+                    </svg>
+                </div>
+                <h2 class="error-title">User Not Found</h2>
+                <p class="error-message" id="error-message">We couldn't find that GitHub user. Double-check the username
+                    and try again.</p>
+            </div>
+        </section>
+
+        <!-- Battle Loading -->
+        <section class="loading-section hidden" id="battle-loading-section">
+            <div class="spinner"></div>
+            <p class="loading-text">Summoning warriors<span class="dot-animation">...</span></p>
+        </section>
+
+        <!-- Battle Error -->
+        <section class="error-section hidden" id="battle-error-section">
+            <div class="error-card">
+                <div class="error-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M8 15s1.5-2 4-2 4 2 4 2" />
+                        <line x1="9" y1="9" x2="9.01" y2="9" />
+                        <line x1="15" y1="9" x2="15.01" y2="9" />
+                    </svg>
+                </div>
+                <h2 class="error-title">Battle Failed</h2>
+                <p class="error-message" id="battle-error-message">Could not start the battle.</p>
+            </div>
+        </section>
+
+        <!-- Profile Card -->
+        <section class="profile-section hidden" id="profile-section">
+            <div class="profile-card">
+                <div class="profile-card-glow"></div>
+
+                <div class="profile-header">
+                    <div class="avatar-wrapper">
+                        <img id="profile-avatar" class="avatar" src="" alt="User Avatar">
+                        <div class="avatar-ring"></div>
+                    </div>
+                    <div class="profile-identity">
+                        <h2 class="profile-name" id="profile-name"></h2>
+                        <a class="profile-username" id="profile-username" href="#" target="_blank"
+                            rel="noopener noreferrer"></a>
+                    </div>
+                </div>
+
+                <p class="profile-bio" id="profile-bio"></p>
+
+                <div class="stats-grid">
+                    <div class="stat-card" id="stat-repos">
+                        <span class="stat-value" id="stat-repos-value">0</span>
+                        <span class="stat-label">Repos</span>
+                    </div>
+                    <div class="stat-card" id="stat-followers">
+                        <span class="stat-value" id="stat-followers-value">0</span>
+                        <span class="stat-label">Followers</span>
+                    </div>
+                    <div class="stat-card" id="stat-following">
+                        <span class="stat-value" id="stat-following-value">0</span>
+                        <span class="stat-label">Following</span>
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item" id="info-location">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <span id="info-location-text">—</span>
+                    </div>
+                    <div class="info-item" id="info-company">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+                            <path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"></path>
+                        </svg>
+                        <span id="info-company-text">—</span>
+                    </div>
+                    <div class="info-item" id="info-portfolio">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71"></path>
+                            <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71"></path>
+                        </svg>
+                        <a id="info-portfolio-link" href="#" target="_blank" rel="noopener noreferrer">—</a>
+                    </div>
+                    <div class="info-item" id="info-joined">
+                        <svg class="info-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        <span id="info-joined-text">—</span>
+                    </div>
+                </div>
+
+                <a class="view-github-btn" id="view-github-btn" href="#" target="_blank" rel="noopener noreferrer">
+                    <span>View on GitHub</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- Repositories Section -->
+        <section class="repos-section hidden" id="repos-section">
+            <div class="repos-header">
+                <svg class="repos-header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3h18v18H3z" opacity="0" />
+                    <path
+                        d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 00-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0020 4.77 5.07 5.07 0 0019.91 1S18.73.65 16 2.48a13.38 13.38 0 00-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 005 4.77a5.44 5.44 0 00-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 009 18.13V22" />
+                </svg>
+                <h3>Latest Repositories</h3>
+                <span class="repos-badge" id="repos-badge">5</span>
+            </div>
+            <div class="repos-list" id="repos-list"></div>
+        </section>
+
+        <!-- Battle Results -->
+        <section class="battle-results-section hidden" id="battle-results-section">
+            <div class="battle-verdict-banner" id="battle-verdict-banner"></div>
+            <div class="battle-arena">
+                <div class="battle-card-slot" id="battle-slot-1"></div>
+                <div class="battle-arena-vs">⚔️</div>
+                <div class="battle-card-slot" id="battle-slot-2"></div>
+            </div>
+            <div class="battle-compare-table" id="battle-compare-table"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Powered by <a href="https://prodesk.in/" target="_blank" rel="noopener noreferrer" class="footer-link">Prodesk IT Solutions</a></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
